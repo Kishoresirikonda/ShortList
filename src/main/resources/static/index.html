@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('shortlist-theme');
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (stored === 'dark' || stored === 'light') {
+          if (meta) meta.content = stored;
+          document.documentElement.classList.toggle('dark', stored === 'dark');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>ShortList</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'sidebar-bg': '#0a1226',
+            'sidebar-surface': '#0d1a3a',
+            'on-sidebar': '#f1f4fa',
+            'on-sidebar-muted': '#9aa7c7',
+            'glow-blue': '#4f63ff',
+            'glow-teal': '#0b9b8a',
+            'brand-periwinkle': '#9aa8ff',
+            'score-required': '#2b44ff',
+            'score-preferred': '#8d9bff',
+            'score-experience': '#0b9b8a',
+            'score-education': '#e0a100',
+            'score-similarity': '#a3aec4',
+            'score-track': '#eef1f6',
+            'success': '#0b7a5a',
+            'on-success': '#ffffff',
+            'success-bg': '#dff5ec',
+            'on-success-bg': '#0b7a5a',
+            'warning': '#9a6b00',
+            'on-warning': '#ffffff',
+            'warning-bg': '#fdf0cc',
+            'on-warning-bg': '#926500',
+            'error': '#b3341b',
+            'on-error': '#ffffff',
+            'error-bg': '#fbe6e0',
+            'on-error-bg': '#b3341b',
+            'light-background': '#eef1f6',
+            'light-on-background': '#0f1f3a',
+            'light-surface': '#ffffff',
+            'light-on-surface': '#0f1f3a',
+            'light-surface-subtle': '#eef1f6',
+            'light-on-surface-muted': '#5d6b82',
+            'light-border': '#d9dfea',
+            'light-primary': '#2b44ff',
+            'light-on-primary': '#ffffff',
+            'dark-background': '#0a1226',
+            'dark-on-background': '#f1f4fa',
+            'dark-surface': '#0d1a3a',
+            'dark-on-surface': '#f1f4fa',
+            'dark-surface-subtle': '#15254d',
+            'dark-on-surface-muted': '#9cabcd',
+            'dark-border': '#21304c',
+            'dark-primary': '#4f63ff',
+            'dark-on-primary': '#ffffff',
+          },
+          borderRadius: {
+            'chip': '4px',
+            'button': '6px',
+            'sm': '4px',
+            'DEFAULT': '6px',
+            'md': '8px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+            '3xl': '48px',
+            'sidebar': '236px',
+          },
+          fontFamily: {
+            'display': ['"Schibsted Grotesk"', 'sans-serif'],
+            'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+            'body': ['"Schibsted Grotesk"', 'sans-serif'],
+            'label': ['"Schibsted Grotesk"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.9px', fontWeight: '800' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '800' }],
+            'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased transition-colors duration-surface-enter">
+  <!-- Auth Gate -->
+  <div id="auth-view" class="hidden min-h-screen flex items-center justify-center p-xl sidebar-glow">
+    <div class="w-full max-w-[440px] bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-2xl flex flex-col gap-xl shadow-xl">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-baseline">
+          <span class="font-headline text-headline-lg text-light-on-surface dark:text-on-sidebar tracking-tight">Short</span><span class="font-headline text-headline-lg text-light-primary dark:text-brand-periwinkle tracking-tight">List</span>
+        </div>
+        <button id="auth-theme-toggle" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-button border border-light-border dark:border-dark-border text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" data-theme-icon aria-hidden="true">dark_mode</span>
+          <span data-theme-label>Dark</span>
+        </button>
+      </div>
+
+      <div class="flex rounded-button bg-light-surface-subtle dark:bg-dark-surface-subtle p-xs gap-xs" role="tablist" aria-label="Authentication mode">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" class="flex-1 py-sm px-md rounded-sm font-label text-label-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm transition-colors">Sign in</button>
+        <button id="tab-register" type="button" role="tab" aria-selected="false" class="flex-1 py-sm px-md rounded-sm font-label text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted transition-colors">Create account</button>
+      </div>
+
+      <div id="auth-error" role="alert" aria-live="polite" class="hidden px-md py-sm rounded-sm bg-error-bg text-on-error-bg text-body-sm"></div>
+
+      <form id="auth-form" class="flex flex-col gap-lg" novalidate>
+        <div class="flex flex-col gap-xs">
+          <label for="auth-email" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required placeholder="recruiter@company.com" class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface text-body-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="auth-password" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters" class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface text-body-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <fieldset id="auth-role-group" class="hidden flex flex-col gap-sm border border-light-border dark:border-dark-border rounded-button p-md">
+          <legend class="px-xs font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Account role</legend>
+          <div class="flex gap-lg">
+            <label class="inline-flex items-center gap-sm cursor-pointer font-body text-body-md">
+              <input type="radio" name="role" value="RECRUITER" checked class="text-light-primary focus:ring-light-primary">
+              <span>Recruiter</span>
+            </label>
+            <label class="inline-flex items-center gap-sm cursor-pointer font-body text-body-md">
+              <input type="radio" name="role" value="CANDIDATE" class="text-light-primary focus:ring-light-primary">
+              <span>Candidate</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button id="auth-submit" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-button bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          Sign in
+        </button>
+      </form>
+
+      <div class="pt-md border-t border-light-border dark:border-dark-border flex flex-col gap-sm">
+        <button id="demo-launch-btn" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[42px] rounded-button border border-light-border dark:border-dark-border bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">preview</span>
+          <span>Preview UI with sample data (Frontend only)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated App Shell (Matches Stitch Layout) -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Fixed Left Sidebar (236px) -->
+    <aside class="w-full md:w-sidebar shrink-0 md:min-h-screen sidebar-glow text-on-sidebar flex flex-col justify-between p-lg md:p-xl border-b md:border-b-0 md:border-r border-dark-border md:sticky md:top-0 md:self-start">
+      <div class="flex flex-col gap-lg md:gap-2xl">
+        <div class="flex items-center justify-between gap-sm">
+          <a href="#overview" class="inline-flex items-baseline rounded-sm">
+            <span class="font-headline text-headline-lg text-on-sidebar tracking-tight">Short</span><span class="font-headline text-headline-lg text-brand-periwinkle tracking-tight">List</span>
+          </a>
+          <span id="user-role-badge" class="px-sm py-xs rounded-chip bg-sidebar-surface border border-dark-border text-brand-periwinkle font-mono text-mono-sm"></span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex md:flex-col gap-xs overflow-x-auto">
+          <a href="#overview" data-nav="overview" class="nav-link flex items-center gap-md px-md py-sm rounded-button text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="#jobs" data-nav="jobs" class="nav-link flex items-center gap-md px-md py-sm rounded-button text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work</span>
+            <span>Jobs</span>
+          </a>
+          <a href="#resumes" data-nav="resumes" class="nav-link flex items-center gap-md px-md py-sm rounded-button text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span>Resumes</span>
+          </a>
+          <a href="#rankings" data-nav="rankings" class="nav-link flex items-center gap-md px-md py-sm rounded-button text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+            <span>Rankings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden md:flex pt-lg border-t border-dark-border flex-col gap-xs">
+        <button id="theme-toggle" type="button" class="w-full flex items-center gap-md px-md py-sm rounded-button text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" data-theme-icon aria-hidden="true">dark_mode</span>
+          <span data-theme-label>Dark mode</span>
+        </button>
+        <button id="sign-out-btn" type="button" class="w-full flex items-center gap-md px-md py-sm rounded-button text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-lg md:p-2xl">
+      <div class="mx-auto flex flex-col gap-xl" style="max-width: 1180px;">
+        <div id="global-toast" role="status" aria-live="polite" class="hidden px-lg py-md rounded-md border text-body-md flex items-center justify-between gap-md"></div>
+        <div id="main-content" class="flex flex-col gap-xl"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- New Job Modal -->
+  <dialog id="new-job-dialog" closedby="any" aria-labelledby="new-job-title" class="rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border p-0 w-full max-w-[560px] shadow-2xl">
+    <div class="p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md border-b border-light-border dark:border-dark-border pb-md">
+        <h1 id="new-job-title" class="font-headline text-headline-md">Create job posting</h1>
+        <button type="button" id="close-new-job" aria-label="Close modal" class="p-xs rounded-button text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="new-job-error" role="alert" aria-live="polite" class="hidden px-md py-sm rounded-sm bg-error-bg text-on-error-bg text-body-sm"></div>
+
+      <form id="new-job-form" class="flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="job-title" class="font-label text-label-md">Job title <span aria-hidden="true">*</span></label>
+          <input id="job-title" name="title" type="text" required maxlength="255" autofocus placeholder="e.g. Senior Java Backend Engineer" class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="job-desc" class="font-label text-label-md">Description <span aria-hidden="true">*</span></label>
+          <textarea id="job-desc" name="description" rows="3" required placeholder="Describe responsibilities and stack..." class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-body-md"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="job-exp" class="font-label text-label-md">Min experience (years) <span aria-hidden="true">*</span></label>
+            <input id="job-exp" name="minExperienceYears" type="number" step="0.5" min="0" value="2" required class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-body-md">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="job-edu" class="font-label text-label-md">Min education level</label>
+            <select id="job-edu" name="minEducationLevel" class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-body-md">
+              <option value="0">None required</option>
+              <option value="1">Diploma</option>
+              <option value="2">Bachelor (B.Tech / B.E. / B.Sc)</option>
+              <option value="3">Master (M.Tech / M.S. / MBA)</option>
+              <option value="4">PhD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="job-req-skills" class="font-label text-label-md">Required skills (comma-separated)</label>
+          <input id="job-req-skills" name="requiredSkills" type="text" placeholder="Java, Spring Boot, PostgreSQL" class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="job-pref-skills" class="font-label text-label-md">Preferred skills (comma-separated)</label>
+          <input id="job-pref-skills" name="preferredSkills" type="text" placeholder="Docker, Kafka, Redis" class="w-full px-md py-sm rounded-button border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-background text-body-md">
+        </div>
+
+        <div class="flex items-center justify-end gap-sm pt-md border-t border-light-border dark:border-dark-border">
+          <button type="button" id="cancel-new-job" class="px-lg py-sm rounded-button border border-light-border dark:border-dark-border font-label text-label-md hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">Cancel</button>
+          <button type="submit" id="submit-new-job" class="px-lg py-sm rounded-button bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90">Create job</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Upload Resume Modal -->
+  <dialog id="upload-resume-dialog" closedby="any" aria-labelledby="upload-resume-title" class="rounded-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border p-0 w-full max-w-[480px] shadow-2xl">
+    <div class="p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md border-b border-light-border dark:border-dark-border pb-md">
+        <h1 id="upload-resume-title" class="font-headline text-headline-md">Upload resume</h1>
+        <button type="button" id="close-upload-resume" aria-label="Close modal" class="p-xs rounded-button text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="upload-resume-error" role="alert" aria-live="polite" class="hidden px-md py-sm rounded-sm bg-error-bg text-on-error-bg text-body-sm"></div>
+
+      <form id="upload-resume-form" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="resume-file" class="font-label text-label-md">Resume file (PDF, DOCX, or DOC; max 5 MB)</label>
+          <input id="resume-file" name="file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required class="w-full text-body-md file:mr-md file:py-sm file:px-md file:rounded-button file:border-0 file:bg-light-surface-subtle dark:file:bg-dark-surface-subtle file:text-light-on-surface dark:file:text-dark-on-surface file:font-label file:text-label-md">
+        </div>
+
+        <div class="flex items-center justify-end gap-sm pt-md border-t border-light-border dark:border-dark-border">
+          <button type="button" id="cancel-upload-resume" class="px-lg py-sm rounded-button border border-light-border dark:border-dark-border font-label text-label-md hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">Cancel</button>
+          <button type="submit" id="submit-upload-resume" class="px-lg py-sm rounded-button bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90">Upload &amp; parse</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

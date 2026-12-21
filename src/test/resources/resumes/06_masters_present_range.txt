@@ -1,0 +1,14 @@
+Meera Krishnan
+meera.krishnan@ai-labs.com | +91 98450 12345
+
+Experience
+ML Engineer, DeepScale AI
+June 2022 to Present
+• Built inference pipelines in Python, PyTorch, and Go backed by PostgreSQL.
+
+Skills
+Python, PyTorch, Machine Learning, PostgreSQL, Go
+
+Education
+M.Tech in Artificial Intelligence, IIT Madras (2020 - 2022)
+B.Tech in Computer Science (2016 - 2020)

@@ -1,0 +1,15 @@
+Rohan Kulkarni
+rohan.kulkarni@example.com | +91 98765 43210
+
+Summary
+Motivated computer science graduate seeking a backend developer role.
+
+Projects
+• ShortList API – Built RESTful services with Java, Spring Boot, PostgreSQL, and Docker.
+• Campus Connect – Event portal with REST API endpoints.
+
+Technical Skills
+Java, Spring Boot, PostgreSQL, Docker
+
+Education
+B.Tech in Computer Science, NIT Pune (2020 - 2024)

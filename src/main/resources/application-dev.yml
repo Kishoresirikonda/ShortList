@@ -1,0 +1,16 @@
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:dev-only-256-bit-secret-key-for-shortlist-local-development-2026}
+
+shortlist:
+  dev:
+    recruiter-email: ${DEMO_RECRUITER_EMAIL:recruiter@shortlist.dev}
+    recruiter-password: ${DEMO_RECRUITER_PASSWORD:}
+    candidate-email: ${DEMO_CANDIDATE_EMAIL:candidate@shortlist.dev}
+    candidate-password: ${DEMO_CANDIDATE_PASSWORD:}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

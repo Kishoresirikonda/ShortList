@@ -1,0 +1,21 @@
+Priya Nair
+priya.nair@techmail.in | 9820112233
+
+Professional Summary
+Backend engineer specializing in cloud-native micro-
+services and distributed systems.
+
+Work Experience
+Senior Software Engineer — FinTech Corp
+Jan 2022 – Dec 2024
+• Designed high-throughput Java and Spring Boot services backed by Redis.
+
+Software Engineer — CloudApps Ltd
+Jan 2020 – Dec 2021
+• Deployed containerized workloads on AWS and Kubernetes.
+
+Skills
+Java, Spring Boot, Kubernetes, AWS, Redis
+
+Education
+B.E. in Information Technology, Mumbai University (2015 - 2019)

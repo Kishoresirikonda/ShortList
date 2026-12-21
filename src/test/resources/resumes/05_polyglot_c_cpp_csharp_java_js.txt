@@ -1,0 +1,17 @@
+Arjun Verma
+arjun.verma@systems.dev | 9811223344
+
+Summary
+Systems programmer ready to go on low-latency backend and web platforms.
+
+Work Experience
+Systems Developer, CoreTech
+2021 - 2023
+• Built trading engines in C++, C#, Java, and Rust alongside JavaScript dashboards.
+• Migrated legacy modules to Spring Boot microservices.
+
+Technical Skills
+C++, C#, JavaScript, Java, Rust, Spring Boot
+
+Education
+Diploma in Software Engineering, Government Polytechnic (2019 - 2021)

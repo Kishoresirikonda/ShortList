@@ -1,0 +1,21 @@
+Vikram Mehta
+vikram.mehta@dev.io | +91-9988776655
+
+Experience
+Backend Engineer, Alpha Systems
+Jun 2022 - Aug 2024
+Built FastAPI services with PostgreSQL and Docker.
+
+Part-Time Consultant, Beta Labs
+Jan 2023 - Dec 2023
+Advised on Python service architecture.
+
+Software Intern, Gamma Corp
+Jan 2022 - Aug 2022
+Automated data pipelines in Python.
+
+Technical Skills
+Python, FastAPI, PostgreSQL, Docker
+
+Education
+B.Sc. Computer Science, Delhi University (2018 - 2021)
